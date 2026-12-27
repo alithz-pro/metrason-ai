@@ -262,6 +262,11 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
       ctx.save();
       ctx.scale(dpr, dpr);
 
+      // Fully clear & paint opaque base fill so previous themes never bleed through transparent pixels
+      ctx.clearRect(0, 0, size.width, size.height);
+      ctx.fillStyle = themeId === 'base' ? '#9fd3f2' : theme.groundColor;
+      ctx.fillRect(0, 0, size.width, size.height);
+
       // 1. Background sky & scenery per theme
       drawThemeBackdrop(ctx, themeId, size.width, size.height, layout.groundY, t, ambientRef.current, baseImagesRef.current);
 
@@ -621,7 +626,11 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
   };
 
   return (
-    <div ref={containerRef} className="relative h-full w-full select-none overflow-hidden rounded-2xl">
+    <div
+      ref={containerRef}
+      className="relative h-full w-full select-none overflow-hidden rounded-2xl"
+      style={{ background: theme.groundColor }}
+    >
       <canvas
         ref={canvasRef}
         onPointerMove={handleMove}
@@ -898,12 +907,16 @@ function drawGround(
   theme: (typeof THEMES)[ThemeId]
 ) {
   if (themeId === 'base') {
+    // Solid meadow-green backdrop behind groundbackground.png so no transparency ever shows
+    const gGrad = ctx.createLinearGradient(0, groundY, 0, h);
+    gGrad.addColorStop(0, '#7cb342');
+    gGrad.addColorStop(1, '#4c7c24');
+    ctx.fillStyle = gGrad;
+    ctx.fillRect(0, groundY, w, h - groundY);
+
     const bg = baseImgs.groundbackground;
     if (bg && bg.complete && bg.naturalWidth > 0) {
       ctx.drawImage(bg, 0, groundY, w, h - groundY);
-    } else {
-      ctx.fillStyle = theme.groundColor;
-      ctx.fillRect(0, groundY, w, h - groundY);
     }
     const line = baseImgs.groundline;
     if (line && line.complete && line.naturalWidth > 0) {
