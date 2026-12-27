@@ -109,8 +109,8 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
     if (!el) return;
     const ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        const w = Math.max(320, Math.floor(entry.contentRect.width));
-        const h = Math.max(280, Math.floor(entry.contentRect.height));
+        const w = Math.max(240, Math.floor(entry.contentRect.width));
+        const h = Math.max(200, Math.floor(entry.contentRect.height));
         setSize({ width: w, height: h });
       }
     });
@@ -121,11 +121,27 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
   // Compute responsive geometry mapping pyramid coords -> canvas pixels
   const layout = useMemo(() => {
     const N = state.baseSize;
-    const marginCols = Math.max(2, Math.floor(N * 0.24));
-    const totalCols = N + marginCols * 2;
-    const padX = Math.max(24, size.width * 0.045);
-    const padTop = Math.max(54, size.height * 0.12);
-    const groundHeight = Math.max(56, size.height * 0.13);
+    const isNarrow = size.width < 560;
+    // Dynamically fit any margin caps present so nothing clips off narrow screens
+    let maxLeftOut = isNarrow ? 1 : 2;
+    let maxRightOut = isNarrow ? 1 : 2;
+    for (const c of state.caps) {
+      if (c.location === 'free' && c.zone === 'margin') {
+        const rowLeftOffset = c.row * 0.5;
+        if (c.col < 0) {
+          maxLeftOut = Math.max(maxLeftOut, Math.abs(c.col) - rowLeftOffset + 0.5);
+        } else {
+          const rEdge = rowLeftOffset + (N - c.row);
+          const cEdge = rowLeftOffset + c.col + 1;
+          maxRightOut = Math.max(maxRightOut, cEdge - rEdge + 0.5);
+        }
+      }
+    }
+    const marginSpan = Math.max(maxLeftOut, maxRightOut);
+    const totalCols = N + marginSpan * 2;
+    const padX = isNarrow ? 10 : Math.max(20, size.width * 0.035);
+    const padTop = isNarrow ? 42 : Math.max(46, size.height * 0.09);
+    const groundHeight = isNarrow ? 42 : Math.max(44, size.height * 0.11);
 
     const availW = size.width - padX * 2;
     const availH = size.height - padTop - groundHeight;
@@ -137,7 +153,9 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
       brickH = availH / N;
       brickW = brickH * 3;
     }
-    brickW = Math.max(24, Math.min(82, brickW));
+    // Lower minimum on narrow mobile portrait so 15-brick pyramids never overflow horizontally
+    const minBrickW = isNarrow ? 14 : 24;
+    brickW = Math.max(minBrickW, Math.min(82, brickW));
     brickH = brickW / 3;
 
     const pyramidW = brickW * N;
@@ -157,7 +175,7 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
     };
 
     return { N, brickW, brickH, pyramidW, originX, groundY, groundHeight, slotToRect, capToCenter };
-  }, [size.width, size.height, state.baseSize]);
+  }, [size.width, size.height, state.baseSize, state.caps]);
 
   // Spawn drop animation & particles on state transitions
   useEffect(() => {
@@ -1086,14 +1104,17 @@ function drawCap(
 
   // Small "M" badge on margin free caps to distinguish them clearly!
   if (cap.location === 'free' && cap.zone === 'margin') {
-    ctx.fillStyle = theme.isDark ? 'rgba(15,23,42,0.85)' : 'rgba(15,23,42,0.75)';
-    roundRect(ctx, -18, -capH - 16, 36, 13, 4);
+    const compact = brickW < 28;
+    const bw = compact ? 14 : 36;
+    const bh = compact ? 11 : 13;
+    ctx.fillStyle = theme.isDark ? 'rgba(15,23,42,0.88)' : 'rgba(15,23,42,0.78)';
+    roundRect(ctx, -bw / 2, -capH - bh - 3, bw, bh, 4);
     ctx.fill();
     ctx.fillStyle = '#fef08a';
-    ctx.font = '600 8px Inter, sans-serif';
+    ctx.font = compact ? '700 7px Inter, sans-serif' : '600 8px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('MARGIN', 0, -capH - 9.5);
+    ctx.fillText(compact ? 'M' : 'MARGIN', 0, -capH - bh / 2 - 3);
   }
 
   ctx.restore();
