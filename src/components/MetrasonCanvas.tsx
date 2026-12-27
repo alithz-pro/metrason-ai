@@ -81,6 +81,8 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
   const particlesRef = useRef<Particle[]>([]);
   const animsRef = useRef<Map<string, BrickDropAnim>>(new Map());
   const prevTurnRef = useRef<number>(state.turnCount);
+  const prevCapsRef = useRef<CapState[]>(state.caps);
+  const capSlideAnimsRef = useRef<Map<number, { startTime: number; duration: number; fromX: number; fromY: number }>>(new Map());
   const ambientRef = useRef<AmbientPoint[]>(makeAmbient(65));
 
   // Preload original Base theme images
@@ -177,8 +179,23 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
     return { N, brickW, brickH, pyramidW, originX, groundY, groundHeight, slotToRect, capToCenter };
   }, [size.width, size.height, state.baseSize, state.caps]);
 
-  // Spawn drop animation & particles on state transitions
+  // Spawn drop animation, cap flight animation & particles on state transitions
   useEffect(() => {
+    if (state.turnCount > prevTurnRef.current) {
+      // Animate any cap that moved from free/reserve -> wall
+      for (const cap of state.caps) {
+        const old = prevCapsRef.current.find((c) => c.id === cap.id);
+        if (old && old.location === 'free' && cap.location === 'wall') {
+          const fromPos = layout.capToCenter(old);
+          capSlideAnimsRef.current.set(cap.id, {
+            startTime: performance.now(),
+            duration: 380,
+            fromX: fromPos.cx,
+            fromY: fromPos.bottomY,
+          });
+        }
+      }
+    }
     if (state.turnCount > prevTurnRef.current && state.lastAction) {
       const a = state.lastAction;
       if (a.type === 'PLACE_BRICK' || a.type === 'PLACE_BRICK_WITH_CAP') {
@@ -210,7 +227,8 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
       }
     }
     prevTurnRef.current = state.turnCount;
-  }, [state.turnCount, state.lastAction, state.lastCapturedCapId, state.currentPlayer, layout, theme]);
+    prevCapsRef.current = state.caps;
+  }, [state.turnCount, state.lastAction, state.lastCapturedCapId, state.currentPlayer, state.caps, layout, theme]);
 
   // Legal brick slots memoized for hover/highlights
   const legalSlots = useMemo(() => getLegalBrickSlots(state), [state]);
@@ -269,12 +287,20 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
         ctx.restore();
       }
 
-      // 4. Margin cap horizontal capture lines (shows exact row rule!)
+      // 4. Margin cap horizontal capture lines (shows exact row rule, respecting §5.3 inside priority!)
       const hover = hoverRef.current;
+      const hoverExp =
+        hover && hover.capId === null && legalKeySet.has(`${hover.row},${hover.col}`)
+          ? explainSlot(state, hover.row, hover.col)
+          : null;
       for (const cap of state.caps) {
         if (cap.location === 'free' && cap.zone === 'margin') {
           const rect = layout.slotToRect(cap.row, 0);
-          const isRowHovered = hover && hover.row === cap.row && legalKeySet.has(`${hover.row},${hover.col}`);
+          // Only glow margin line when THIS margin cap would actually be captured (not overridden by exact inside cap!)
+          const isRowHovered =
+            hoverExp !== null &&
+            hoverExp.wouldCaptureInsideCapId === null &&
+            hoverExp.wouldCaptureMarginCapId === cap.id;
           ctx.save();
           ctx.beginPath();
           const rowLeft = layout.originX + cap.row * 0.5 * layout.brickW;
@@ -423,10 +449,20 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
         ctx.restore();
       }
 
-      // 10. Caps (free floating + resting on wall)
+      // 10. Caps (free floating + resting on wall, with smooth capture slide animation!)
       for (const cap of state.caps) {
         if (cap.location === 'reserve') continue;
-        const { cx, bottomY } = layout.capToCenter(cap);
+        const target = layout.capToCenter(cap);
+        let cx = target.cx;
+        let bottomY = target.bottomY;
+        const slide = capSlideAnimsRef.current.get(cap.id);
+        if (slide) {
+          const p = Math.min(1, (now - slide.startTime) / slide.duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          cx = slide.fromX + (target.cx - slide.fromX) * eased;
+          bottomY = slide.fromY + (target.bottomY - slide.fromY) * eased - Math.sin(p * Math.PI) * 26;
+          if (p >= 1) capSlideAnimsRef.current.delete(cap.id);
+        }
         const bob = cap.location === 'free' ? Math.sin(t * 2.2 + cap.id * 1.9) * 5.5 : 0;
         const isPickable =
           interactive && cap.location === 'wall' && cap.owner === state.currentPlayer;
@@ -534,7 +570,9 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
     }
     const exp = explainSlot(state, hit.row, hit.col);
     if (exp.legal) {
-      if (exp.wouldCaptureInsideCapId !== null) {
+      if (exp.wouldCaptureInsideCapId !== null && exp.wouldCaptureMarginCapId !== null) {
+        onHoverSlotChange(`Row ${hit.row + 1}, Col ${hit.col + 1} — Captures INSIDE cap (priority over margin cap)`);
+      } else if (exp.wouldCaptureInsideCapId !== null) {
         onHoverSlotChange(`Row ${hit.row + 1}, Col ${hit.col + 1} — Captures INSIDE cap!`);
       } else if (exp.wouldCaptureMarginCapId !== null) {
         onHoverSlotChange(`Row ${hit.row + 1}, Col ${hit.col + 1} — Captures MARGIN cap by row!`);
@@ -1011,7 +1049,7 @@ function drawCap(
   }
 
   if (themeId === 'base') {
-    const img = cap.zone === 'margin' ? baseImgs.paper_cap_2 : baseImgs.paper_cap_1;
+    const img = cap.id === 2 ? baseImgs.paper_cap_2 : baseImgs.paper_cap_1;
     if (img && img.complete && img.naturalWidth > 0) {
       ctx.drawImage(img, -capW / 2, -capH, capW, capH);
       // Tint badge stripe indicating owner on Classic paper hats

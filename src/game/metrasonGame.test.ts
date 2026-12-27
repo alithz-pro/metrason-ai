@@ -209,4 +209,55 @@ describe('MetrasonGame rules engine', () => {
     expect(ab.value).toBe(mm.value);
     expect(ab.nodesExpanded).toBeLessThanOrEqual(mm.nodesExpanded);
   });
+
+  it('prevents a capped brick from supporting an upper row brick (PDF §7)', () => {
+    const game = new MetrasonGame({
+      baseSize: 5,
+      initialCaps: [
+        makeCap(0, 'inside', 0, 1),
+        makeCap(1, 'inside', 4, 0),
+        makeCap(2, 'margin', 3, 5),
+      ],
+    });
+    let s = game.getInitialState();
+    // Place supports first on (0,0) and (0,2), then capture cap on (0,1)
+    s = game.applyAction(s, { type: 'PLACE_BRICK', row: 0, col: 0 });
+    s = game.applyAction(s, { type: 'PLACE_BRICK', row: 0, col: 2 });
+    s = game.applyAction(s, { type: 'PLACE_BRICK', row: 0, col: 1 }); // captures cap 0
+
+    expect(s.caps[0].location).toBe('wall');
+    expect(explainSlot(s, 1, 0).legal).toBe(false);
+    expect(explainSlot(s, 1, 0).reason).toBe('BLOCKED_BY_CAP');
+    expect(explainSlot(s, 1, 1).legal).toBe(false);
+    expect(explainSlot(s, 1, 1).reason).toBe('BLOCKED_BY_CAP');
+
+    // Once lifted to reserve, BOTH upper slots unlock immediately!
+    s = game.applyAction(s, { type: 'PLACE_BRICK', row: 0, col: 4 });
+    s = game.applyAction(s, { type: 'PICKUP_CAP', capId: 0, row: 0, col: 1 });
+    expect(explainSlot(s, 1, 0).legal).toBe(true);
+    expect(explainSlot(s, 1, 1).legal).toBe(true);
+  });
+
+  it('enforces max 1 cap per brick when deploying a reserved cap', () => {
+    const game = new MetrasonGame({
+      baseSize: 5,
+      initialCaps: [
+        makeCap(0, 'inside', 0, 0, 0, 'reserve'),
+        makeCap(1, 'inside', 0, 2, -1, 'free'),
+        makeCap(2, 'margin', 1, 5, -1, 'free'),
+      ],
+    });
+    const s = game.getInitialState();
+    const legal = game.getLegalActions(s);
+    // Deploying reserved cap 0 onto (0,2) must NOT be allowed (free cap 1 sits there!)
+    expect(
+      legal.some((a) => a.type === 'PLACE_BRICK_WITH_CAP' && a.row === 0 && a.col === 2)
+    ).toBe(false);
+    // Deploying reserved cap 0 onto (0,4) IS allowed and locks (0,3)
+    const next = game.applyAction(s, { type: 'PLACE_BRICK_WITH_CAP', row: 0, col: 4, capId: 0 });
+    expect(next.caps[0].location).toBe('wall');
+    expect(next.caps[0].row).toBe(0);
+    expect(next.caps[0].col).toBe(4);
+    expect(explainSlot(next, 0, 3).reason).toBe('BLOCKED_BY_CAP');
+  });
 });
