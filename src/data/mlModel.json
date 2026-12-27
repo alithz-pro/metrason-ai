@@ -1,0 +1,321 @@
+{
+  "generatedAt": "2026-12-27T17:58:15.064Z",
+  "totalGames": 2440,
+  "totalStates": 58950,
+  "ridge": {
+    "name": "Ridge Regression (λ=12)",
+    "task": "ridge-value",
+    "featureKeys": [
+      "heightDiff",
+      "topRowControl",
+      "capDiff",
+      "twoCapThreat",
+      "reserveCapDiff",
+      "blockingDiff",
+      "topRowBricksDiff",
+      "upperBricksDiff",
+      "captureNowDiff",
+      "capProximityDiff",
+      "paritySignal",
+      "turnIndicator"
+    ],
+    "means": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "stds": [
+      0.07768692335430333,
+      0.8517136258998551,
+      0.31750966406615777,
+      0.36837444029257727,
+      0.16980736457173304,
+      0.2178748020029625,
+      0.09712484722825236,
+      0.05122116966939447,
+      0.15103385786910856,
+      0.06880858223278159,
+      1,
+      1
+    ],
+    "weights": [
+      0.2080044720094427,
+      -0.01275548232020029,
+      0.03919342225863004,
+      0.012126084678292973,
+      0.10986838318100065,
+      0.18266870351762493,
+      -0.02742549348077466,
+      0.0028616381082330164,
+      0.022669984799199055,
+      -0.05993641393774677,
+      0.010318965804435927,
+      0.007503210994522833
+    ],
+    "bias": 0,
+    "metrics": {
+      "trainSize": 47104,
+      "valSize": 11846,
+      "r2": 0.0911,
+      "mse": 0.7727,
+      "mae": 0.7957
+    }
+  },
+  "logistic": {
+    "name": "Logistic Regression (L2)",
+    "task": "logistic-winprob",
+    "featureKeys": [
+      "heightDiff",
+      "topRowControl",
+      "capDiff",
+      "twoCapThreat",
+      "reserveCapDiff",
+      "blockingDiff",
+      "topRowBricksDiff",
+      "upperBricksDiff",
+      "captureNowDiff",
+      "capProximityDiff",
+      "paritySignal",
+      "turnIndicator"
+    ],
+    "means": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "stds": [
+      0.07768692335430333,
+      0.8517136258998551,
+      0.31750966406615777,
+      0.36837444029257727,
+      0.16980736457173304,
+      0.2178748020029625,
+      0.09712484722825236,
+      0.05122116966939447,
+      0.15103385786910856,
+      0.06880858223278159,
+      1,
+      1
+    ],
+    "weights": [
+      0.42379965344575204,
+      -0.00033904995843160075,
+      0.07419239431694258,
+      0.0634010347076078,
+      0.23394635550142992,
+      0.3986565334240806,
+      -0.059014118820720836,
+      0.012796814721008251,
+      0.04877968675662053,
+      -0.13067040300979363,
+      0.023001097920506485,
+      0.01765950354442891
+    ],
+    "bias": 0.0000011738572888112356,
+    "metrics": {
+      "trainSize": 47104,
+      "valSize": 11846,
+      "accuracy": 0.6145,
+      "logLoss": 0.6528,
+      "brierScore": 0.1935
+    }
+  },
+  "learningCurve": [
+    {
+      "samples": 500,
+      "ridgeTrainR2": 0.1445,
+      "ridgeValR2": -0.0486,
+      "ridgeValMse": 0.8914,
+      "logisticValAcc": 0.5911
+    },
+    {
+      "samples": 1500,
+      "ridgeTrainR2": 0.0566,
+      "ridgeValR2": 0.0374,
+      "ridgeValMse": 0.8182,
+      "logisticValAcc": 0.583
+    },
+    {
+      "samples": 3500,
+      "ridgeTrainR2": 0.0283,
+      "ridgeValR2": 0.0459,
+      "ridgeValMse": 0.8111,
+      "logisticValAcc": 0.5821
+    },
+    {
+      "samples": 7000,
+      "ridgeTrainR2": 0.0274,
+      "ridgeValR2": 0.063,
+      "ridgeValMse": 0.7965,
+      "logisticValAcc": 0.5974
+    },
+    {
+      "samples": 14000,
+      "ridgeTrainR2": 0.0868,
+      "ridgeValR2": 0.0813,
+      "ridgeValMse": 0.781,
+      "logisticValAcc": 0.6133
+    },
+    {
+      "samples": 47104,
+      "ridgeTrainR2": 0.1144,
+      "ridgeValR2": 0.0911,
+      "ridgeValMse": 0.7727,
+      "logisticValAcc": 0.6142
+    }
+  ],
+  "calibration": [
+    {
+      "bin": "0-10%",
+      "predicted": 0.097,
+      "actual": 0,
+      "count": 3
+    },
+    {
+      "bin": "10-20%",
+      "predicted": 0.164,
+      "actual": 0.159,
+      "count": 352
+    },
+    {
+      "bin": "20-30%",
+      "predicted": 0.264,
+      "actual": 0.283,
+      "count": 1049
+    },
+    {
+      "bin": "30-40%",
+      "predicted": 0.353,
+      "actual": 0.388,
+      "count": 1712
+    },
+    {
+      "bin": "40-50%",
+      "predicted": 0.451,
+      "actual": 0.487,
+      "count": 2807
+    },
+    {
+      "bin": "50-60%",
+      "predicted": 0.549,
+      "actual": 0.513,
+      "count": 2807
+    },
+    {
+      "bin": "60-70%",
+      "predicted": 0.647,
+      "actual": 0.612,
+      "count": 1712
+    },
+    {
+      "bin": "70-80%",
+      "predicted": 0.736,
+      "actual": 0.717,
+      "count": 1049
+    },
+    {
+      "bin": "80-90%",
+      "predicted": 0.836,
+      "actual": 0.841,
+      "count": 352
+    },
+    {
+      "bin": "90-100%",
+      "predicted": 0.903,
+      "actual": 1,
+      "count": 3
+    }
+  ],
+  "featureImportance": [
+    {
+      "key": "heightDiff",
+      "label": "Height Diff",
+      "ridgeWeight": 0.208,
+      "logisticWeight": 0.4238
+    },
+    {
+      "key": "blockingDiff",
+      "label": "Wall Blocking Diff",
+      "ridgeWeight": 0.1827,
+      "logisticWeight": 0.3987
+    },
+    {
+      "key": "reserveCapDiff",
+      "label": "Reserve Cap Diff",
+      "ridgeWeight": 0.1099,
+      "logisticWeight": 0.2339
+    },
+    {
+      "key": "capProximityDiff",
+      "label": "Cap Height Proximity",
+      "ridgeWeight": -0.0599,
+      "logisticWeight": -0.1307
+    },
+    {
+      "key": "capDiff",
+      "label": "Cap Ownership Diff",
+      "ridgeWeight": 0.0392,
+      "logisticWeight": 0.0742
+    },
+    {
+      "key": "twoCapThreat",
+      "label": "Two-Cap Threat",
+      "ridgeWeight": 0.0121,
+      "logisticWeight": 0.0634
+    },
+    {
+      "key": "topRowBricksDiff",
+      "label": "Highest Row Share",
+      "ridgeWeight": -0.0274,
+      "logisticWeight": -0.059
+    },
+    {
+      "key": "captureNowDiff",
+      "label": "Immediate Cap Reach",
+      "ridgeWeight": 0.0227,
+      "logisticWeight": 0.0488
+    },
+    {
+      "key": "paritySignal",
+      "label": "Endgame Parity",
+      "ridgeWeight": 0.0103,
+      "logisticWeight": 0.023
+    },
+    {
+      "key": "turnIndicator",
+      "label": "Tempo (To Move)",
+      "ridgeWeight": 0.0075,
+      "logisticWeight": 0.0177
+    },
+    {
+      "key": "upperBricksDiff",
+      "label": "Upper Zone Lead",
+      "ridgeWeight": 0.0029,
+      "logisticWeight": 0.0128
+    },
+    {
+      "key": "topRowControl",
+      "label": "Top Row Control",
+      "ridgeWeight": -0.0128,
+      "logisticWeight": -0.0003
+    }
+  ]
+}

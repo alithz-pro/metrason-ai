@@ -1,0 +1,687 @@
+{
+  "generatedAt": "2026-12-27T17:58:15.824Z",
+  "durationSec": 2,
+  "datasetStats": {
+    "totalGames": 2440,
+    "capWins": 205,
+    "heightWins": 1891,
+    "draws": 344,
+    "totalSamples": 58950,
+    "trainSamples": 47104,
+    "valSamples": 11846,
+    "capWinPct": 8.4,
+    "heightWinPct": 77.5,
+    "drawPct": 14.1
+  },
+  "searchBenchmarks": [
+    {
+      "label": "Base 7 · d=2",
+      "baseSize": 7,
+      "depth": 2,
+      "minimaxNodes": 26,
+      "minimaxMs": 0.07,
+      "abNodes": 21,
+      "abPruned": 5,
+      "abMs": 0.05,
+      "abReductionPct": 19.2,
+      "abOrderedNodes": 16,
+      "abOrderedPruned": 10,
+      "abOrderedMs": 0.02,
+      "abOrderedReductionPct": 38.5,
+      "abTTNodes": 16,
+      "abTTPruned": 10,
+      "abTTHits": 0,
+      "abTTMs": 0.08,
+      "abTTReductionPct": 38.5,
+      "speedupX": 0.9,
+      "exactMatches": "5/5"
+    },
+    {
+      "label": "Base 7 · d=3",
+      "baseSize": 7,
+      "depth": 3,
+      "minimaxNodes": 124,
+      "minimaxMs": 0.17,
+      "abNodes": 85,
+      "abPruned": 18,
+      "abMs": 0.14,
+      "abReductionPct": 31.3,
+      "abOrderedNodes": 60,
+      "abOrderedPruned": 30,
+      "abOrderedMs": 0.1,
+      "abOrderedReductionPct": 51.5,
+      "abTTNodes": 60,
+      "abTTPruned": 30,
+      "abTTHits": 0,
+      "abTTMs": 0.12,
+      "abTTReductionPct": 51.5,
+      "speedupX": 1.4,
+      "exactMatches": "5/5"
+    },
+    {
+      "label": "Base 11 · d=2",
+      "baseSize": 11,
+      "depth": 2,
+      "minimaxNodes": 83,
+      "minimaxMs": 0.13,
+      "abNodes": 75,
+      "abPruned": 8,
+      "abMs": 0.11,
+      "abReductionPct": 9.6,
+      "abOrderedNodes": 37,
+      "abOrderedPruned": 46,
+      "abOrderedMs": 0.07,
+      "abOrderedReductionPct": 55,
+      "abTTNodes": 37,
+      "abTTPruned": 46,
+      "abTTHits": 0,
+      "abTTMs": 0.09,
+      "abTTReductionPct": 55,
+      "speedupX": 1.5,
+      "exactMatches": "5/5"
+    },
+    {
+      "label": "Base 11 · d=3",
+      "baseSize": 11,
+      "depth": 3,
+      "minimaxNodes": 667,
+      "minimaxMs": 1.13,
+      "abNodes": 516,
+      "abPruned": 57,
+      "abMs": 0.9,
+      "abReductionPct": 22.7,
+      "abOrderedNodes": 184,
+      "abOrderedPruned": 186,
+      "abOrderedMs": 0.37,
+      "abOrderedReductionPct": 72.4,
+      "abTTNodes": 184,
+      "abTTPruned": 186,
+      "abTTHits": 0,
+      "abTTMs": 0.49,
+      "abTTReductionPct": 72.4,
+      "speedupX": 2.3,
+      "exactMatches": "5/5"
+    },
+    {
+      "label": "Base 15 · d=2",
+      "baseSize": 15,
+      "depth": 2,
+      "minimaxNodes": 161,
+      "minimaxMs": 0.36,
+      "abNodes": 145,
+      "abPruned": 16,
+      "abMs": 0.33,
+      "abReductionPct": 10,
+      "abOrderedNodes": 51,
+      "abOrderedPruned": 110,
+      "abOrderedMs": 0.13,
+      "abOrderedReductionPct": 68.4,
+      "abTTNodes": 51,
+      "abTTPruned": 110,
+      "abTTHits": 0,
+      "abTTMs": 0.15,
+      "abTTReductionPct": 68.4,
+      "speedupX": 2.3,
+      "exactMatches": "5/5"
+    },
+    {
+      "label": "Base 15 · d=3",
+      "baseSize": 15,
+      "depth": 3,
+      "minimaxNodes": 1863,
+      "minimaxMs": 4.58,
+      "abNodes": 1610,
+      "abPruned": 67,
+      "abMs": 3.67,
+      "abReductionPct": 13.5,
+      "abOrderedNodes": 233,
+      "abOrderedPruned": 366,
+      "abOrderedMs": 0.62,
+      "abOrderedReductionPct": 87.5,
+      "abTTNodes": 233,
+      "abTTPruned": 366,
+      "abTTHits": 0,
+      "abTTMs": 0.62,
+      "abTTReductionPct": 87.5,
+      "speedupX": 7.3,
+      "exactMatches": "5/5"
+    }
+  ],
+  "branchingDecay": [
+    {
+      "ply": 0,
+      "avgActions": 15,
+      "minActions": 15,
+      "maxActions": 15
+    },
+    {
+      "ply": 5,
+      "avgActions": 12.3,
+      "minActions": 8,
+      "maxActions": 13
+    },
+    {
+      "ply": 10,
+      "avgActions": 10.5,
+      "minActions": 7,
+      "maxActions": 12
+    },
+    {
+      "ply": 15,
+      "avgActions": 9.3,
+      "minActions": 5,
+      "maxActions": 11
+    },
+    {
+      "ply": 20,
+      "avgActions": 8.8,
+      "minActions": 3,
+      "maxActions": 10
+    },
+    {
+      "ply": 25,
+      "avgActions": 7.6,
+      "minActions": 2,
+      "maxActions": 10
+    },
+    {
+      "ply": 30,
+      "avgActions": 6.9,
+      "minActions": 2,
+      "maxActions": 9
+    },
+    {
+      "ply": 35,
+      "avgActions": 6.1,
+      "minActions": 1,
+      "maxActions": 9
+    },
+    {
+      "ply": 40,
+      "avgActions": 5.5,
+      "minActions": 2,
+      "maxActions": 8
+    },
+    {
+      "ply": 45,
+      "avgActions": 4.9,
+      "minActions": 1,
+      "maxActions": 7
+    },
+    {
+      "ply": 50,
+      "avgActions": 4.6,
+      "minActions": 1,
+      "maxActions": 7
+    },
+    {
+      "ply": 55,
+      "avgActions": 4,
+      "minActions": 1,
+      "maxActions": 6
+    },
+    {
+      "ply": 60,
+      "avgActions": 3.9,
+      "minActions": 1,
+      "maxActions": 6
+    },
+    {
+      "ply": 65,
+      "avgActions": 3.5,
+      "minActions": 1,
+      "maxActions": 6
+    },
+    {
+      "ply": 70,
+      "avgActions": 3.2,
+      "minActions": 1,
+      "maxActions": 5
+    },
+    {
+      "ply": 75,
+      "avgActions": 2.9,
+      "minActions": 1,
+      "maxActions": 5
+    },
+    {
+      "ply": 80,
+      "avgActions": 2.5,
+      "minActions": 1,
+      "maxActions": 4
+    },
+    {
+      "ply": 85,
+      "avgActions": 2.5,
+      "minActions": 1,
+      "maxActions": 4
+    },
+    {
+      "ply": 90,
+      "avgActions": 2.2,
+      "minActions": 1,
+      "maxActions": 4
+    },
+    {
+      "ply": 95,
+      "avgActions": 2.2,
+      "minActions": 1,
+      "maxActions": 6
+    },
+    {
+      "ply": 100,
+      "avgActions": 2,
+      "minActions": 1,
+      "maxActions": 4
+    },
+    {
+      "ply": 105,
+      "avgActions": 2.1,
+      "minActions": 1,
+      "maxActions": 4
+    },
+    {
+      "ply": 110,
+      "avgActions": 2.3,
+      "minActions": 1,
+      "maxActions": 4
+    },
+    {
+      "ply": 115,
+      "avgActions": 2,
+      "minActions": 2,
+      "maxActions": 2
+    },
+    {
+      "ply": 120,
+      "avgActions": 5,
+      "minActions": 5,
+      "maxActions": 5
+    }
+  ],
+  "parityStudy": [
+    {
+      "baseSize": 5,
+      "totalBricks": 15,
+      "parity": "Odd",
+      "theoreticalNoCapWinner": "P1",
+      "noCapP1Rate": 100,
+      "noCapP2Rate": 0,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 34,
+      "withCapP2Rate": 21,
+      "withCapDrawRate": 45,
+      "capWinSharePct": 4
+    },
+    {
+      "baseSize": 6,
+      "totalBricks": 21,
+      "parity": "Odd",
+      "theoreticalNoCapWinner": "P1",
+      "noCapP1Rate": 100,
+      "noCapP2Rate": 0,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 53,
+      "withCapP2Rate": 42,
+      "withCapDrawRate": 5,
+      "capWinSharePct": 0
+    },
+    {
+      "baseSize": 7,
+      "totalBricks": 28,
+      "parity": "Even",
+      "theoreticalNoCapWinner": "P2",
+      "noCapP1Rate": 0,
+      "noCapP2Rate": 100,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 51,
+      "withCapP2Rate": 24,
+      "withCapDrawRate": 25,
+      "capWinSharePct": 3
+    },
+    {
+      "baseSize": 8,
+      "totalBricks": 36,
+      "parity": "Even",
+      "theoreticalNoCapWinner": "P2",
+      "noCapP1Rate": 0,
+      "noCapP2Rate": 100,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 37,
+      "withCapP2Rate": 36,
+      "withCapDrawRate": 27,
+      "capWinSharePct": 2
+    },
+    {
+      "baseSize": 9,
+      "totalBricks": 45,
+      "parity": "Odd",
+      "theoreticalNoCapWinner": "P1",
+      "noCapP1Rate": 100,
+      "noCapP2Rate": 0,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 37,
+      "withCapP2Rate": 40,
+      "withCapDrawRate": 23,
+      "capWinSharePct": 2
+    },
+    {
+      "baseSize": 10,
+      "totalBricks": 55,
+      "parity": "Odd",
+      "theoreticalNoCapWinner": "P1",
+      "noCapP1Rate": 100,
+      "noCapP2Rate": 0,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 55,
+      "withCapP2Rate": 35,
+      "withCapDrawRate": 10,
+      "capWinSharePct": 2
+    },
+    {
+      "baseSize": 11,
+      "totalBricks": 66,
+      "parity": "Even",
+      "theoreticalNoCapWinner": "P2",
+      "noCapP1Rate": 0,
+      "noCapP2Rate": 100,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 58,
+      "withCapP2Rate": 29,
+      "withCapDrawRate": 13,
+      "capWinSharePct": 3
+    },
+    {
+      "baseSize": 12,
+      "totalBricks": 78,
+      "parity": "Even",
+      "theoreticalNoCapWinner": "P2",
+      "noCapP1Rate": 0,
+      "noCapP2Rate": 100,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 35,
+      "withCapP2Rate": 50,
+      "withCapDrawRate": 15,
+      "capWinSharePct": 1
+    },
+    {
+      "baseSize": 13,
+      "totalBricks": 91,
+      "parity": "Odd",
+      "theoreticalNoCapWinner": "P1",
+      "noCapP1Rate": 100,
+      "noCapP2Rate": 0,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 34,
+      "withCapP2Rate": 50,
+      "withCapDrawRate": 16,
+      "capWinSharePct": 4
+    },
+    {
+      "baseSize": 14,
+      "totalBricks": 105,
+      "parity": "Odd",
+      "theoreticalNoCapWinner": "P1",
+      "noCapP1Rate": 100,
+      "noCapP2Rate": 0,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 51,
+      "withCapP2Rate": 38,
+      "withCapDrawRate": 11,
+      "capWinSharePct": 2
+    },
+    {
+      "baseSize": 15,
+      "totalBricks": 120,
+      "parity": "Even",
+      "theoreticalNoCapWinner": "P2",
+      "noCapP1Rate": 0,
+      "noCapP2Rate": 100,
+      "noCapDrawRate": 0,
+      "withCapP1Rate": 50,
+      "withCapP2Rate": 32,
+      "withCapDrawRate": 18,
+      "capWinSharePct": 1
+    }
+  ],
+  "tournament": {
+    "baseSize": 11,
+    "depth": 2,
+    "gamesPerPair": 40,
+    "totalGames": 400,
+    "leaderboard": [
+      {
+        "id": "ml-ridge-ab",
+        "name": "Alpha-Beta + ML Ridge",
+        "shortName": "AB·Ridge",
+        "color": "#8b5cf6",
+        "games": 160,
+        "wins": 102,
+        "draws": 14,
+        "losses": 44,
+        "winRate": 63.7,
+        "scoreRate": 68.1,
+        "capWins": 6,
+        "heightWins": 96,
+        "avgTurns": 42.8,
+        "elo": 1717,
+        "vs": {
+          "random": {
+            "w": 39,
+            "d": 0,
+            "l": 1
+          },
+          "greedy": {
+            "w": 34,
+            "d": 4,
+            "l": 2
+          },
+          "heuristic-ab": {
+            "w": 14,
+            "d": 4,
+            "l": 22
+          },
+          "ml-ridge-ab": {
+            "w": 0,
+            "d": 0,
+            "l": 0
+          },
+          "ml-logistic-ab": {
+            "w": 15,
+            "d": 6,
+            "l": 19
+          }
+        }
+      },
+      {
+        "id": "ml-logistic-ab",
+        "name": "Alpha-Beta + ML Logistic",
+        "shortName": "AB·LogReg",
+        "color": "#06b6d4",
+        "games": 160,
+        "wins": 113,
+        "draws": 13,
+        "losses": 34,
+        "winRate": 70.6,
+        "scoreRate": 74.7,
+        "capWins": 10,
+        "heightWins": 103,
+        "avgTurns": 42.9,
+        "elo": 1708,
+        "vs": {
+          "random": {
+            "w": 38,
+            "d": 1,
+            "l": 1
+          },
+          "greedy": {
+            "w": 36,
+            "d": 2,
+            "l": 2
+          },
+          "heuristic-ab": {
+            "w": 20,
+            "d": 4,
+            "l": 16
+          },
+          "ml-ridge-ab": {
+            "w": 19,
+            "d": 6,
+            "l": 15
+          },
+          "ml-logistic-ab": {
+            "w": 0,
+            "d": 0,
+            "l": 0
+          }
+        }
+      },
+      {
+        "id": "heuristic-ab",
+        "name": "Alpha-Beta + Heuristic",
+        "shortName": "AB·Heur",
+        "color": "#f59e0b",
+        "games": 160,
+        "wins": 117,
+        "draws": 8,
+        "losses": 35,
+        "winRate": 73.1,
+        "scoreRate": 75.6,
+        "capWins": 9,
+        "heightWins": 108,
+        "avgTurns": 44.5,
+        "elo": 1694,
+        "vs": {
+          "random": {
+            "w": 40,
+            "d": 0,
+            "l": 0
+          },
+          "greedy": {
+            "w": 39,
+            "d": 0,
+            "l": 1
+          },
+          "heuristic-ab": {
+            "w": 0,
+            "d": 0,
+            "l": 0
+          },
+          "ml-ridge-ab": {
+            "w": 22,
+            "d": 4,
+            "l": 14
+          },
+          "ml-logistic-ab": {
+            "w": 16,
+            "d": 4,
+            "l": 20
+          }
+        }
+      },
+      {
+        "id": "greedy",
+        "name": "Greedy Climber",
+        "shortName": "Greedy",
+        "color": "#10b981",
+        "games": 160,
+        "wins": 32,
+        "draws": 11,
+        "losses": 117,
+        "winRate": 20,
+        "scoreRate": 23.4,
+        "capWins": 4,
+        "heightWins": 28,
+        "avgTurns": 41.5,
+        "elo": 1269,
+        "vs": {
+          "random": {
+            "w": 27,
+            "d": 5,
+            "l": 8
+          },
+          "greedy": {
+            "w": 0,
+            "d": 0,
+            "l": 0
+          },
+          "heuristic-ab": {
+            "w": 1,
+            "d": 0,
+            "l": 39
+          },
+          "ml-ridge-ab": {
+            "w": 2,
+            "d": 4,
+            "l": 34
+          },
+          "ml-logistic-ab": {
+            "w": 2,
+            "d": 2,
+            "l": 36
+          }
+        }
+      },
+      {
+        "id": "random",
+        "name": "Random Baseline",
+        "shortName": "Random",
+        "color": "#64748b",
+        "games": 160,
+        "wins": 10,
+        "draws": 6,
+        "losses": 144,
+        "winRate": 6.3,
+        "scoreRate": 8.1,
+        "capWins": 0,
+        "heightWins": 10,
+        "avgTurns": 42.5,
+        "elo": 1112,
+        "vs": {
+          "random": {
+            "w": 0,
+            "d": 0,
+            "l": 0
+          },
+          "greedy": {
+            "w": 8,
+            "d": 5,
+            "l": 27
+          },
+          "heuristic-ab": {
+            "w": 0,
+            "d": 0,
+            "l": 40
+          },
+          "ml-ridge-ab": {
+            "w": 1,
+            "d": 0,
+            "l": 39
+          },
+          "ml-logistic-ab": {
+            "w": 1,
+            "d": 1,
+            "l": 38
+          }
+        }
+      }
+    ]
+  },
+  "winReasonsDistribution": [
+    {
+      "name": "Peak Height",
+      "value": 1891,
+      "pct": 77.5
+    },
+    {
+      "name": "3-Cap Capture",
+      "value": 205,
+      "pct": 8.4
+    },
+    {
+      "name": "Draw (Tie Row)",
+      "value": 344,
+      "pct": 14.1
+    }
+  ]
+}

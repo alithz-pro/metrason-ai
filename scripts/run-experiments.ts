@@ -13,7 +13,6 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { alphaBetaSearch } from '../src/ai/core/alphaBeta';
 import { minimaxSearch } from '../src/ai/core/minimax';
@@ -34,9 +33,7 @@ import {
   totalPyramidSlots,
 } from '../src/game/metrasonGame';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const DATA_DIR = path.resolve(__dirname, '../src/data');
+const DATA_DIR = path.resolve(process.cwd(), 'src/data');
 
 interface Sample {
   gameId: number;
@@ -339,27 +336,33 @@ function main() {
   // -------------------------------------------------------------------------
   // 1. Self-Play Dataset Generation & Branching Factor Logging
   // -------------------------------------------------------------------------
-  console.log('1) Generating self-play dataset (1,400 games across N=9,11,13,15)...');
+  console.log('1) Generating self-play dataset (2,440 games across N=11,13,15)...');
   const allSamples: Sample[] = [];
   const branchingLogN15: number[][] = [];
   let gameId = 0;
 
-  const pairings: Array<[AgentId, AgentId, number, number]> = [
-    ['random', 'random', 300, 11],
-    ['greedy', 'random', 300, 11],
-    ['greedy', 'greedy', 260, 13],
-    ['random', 'random', 180, 15],
-    ['greedy', 'random', 180, 15],
-    ['greedy', 'greedy', 180, 15],
+  const pairings: Array<[AgentId, AgentId, number, number, number]> = [
+    ['random', 'random', 320, 11, 1],
+    ['greedy', 'random', 320, 11, 1],
+    ['greedy', 'greedy', 320, 11, 1],
+    ['heuristic-ab', 'greedy', 200, 11, 1],
+    ['heuristic-ab', 'heuristic-ab', 180, 11, 1],
+    ['random', 'random', 200, 13, 1],
+    ['greedy', 'greedy', 260, 13, 1],
+    ['heuristic-ab', 'greedy', 140, 13, 1],
+    ['random', 'random', 160, 15, 1],
+    ['greedy', 'random', 160, 15, 1],
+    ['greedy', 'greedy', 180, 15, 1],
   ];
 
   const datasetStats = { totalGames: 0, capWins: 0, heightWins: 0, draws: 0 };
 
-  for (const [a0, a1, count, base] of pairings) {
+  for (const [a0, a1, count, base, depth] of pairings) {
     for (let i = 0; i < count; i++) {
       const seed = 10000 + gameId * 37;
       const firstPlayer = (i % 2) as PlayerId;
       const res = runSingleGame(base, i % 2 === 0 ? a0 : a1, i % 2 === 0 ? a1 : a0, seed, firstPlayer, {
+        depth,
         recordSamples: allSamples,
         gameId,
         sampleRate: base === 15 ? 0.16 : 0.24,
@@ -373,10 +376,18 @@ function main() {
     }
   }
 
-  // Strict game-level 80/20 train/validation split (prevents leakage!)
-  const splitThreshold = Math.floor(gameId * 0.8);
-  const trainAll = allSamples.filter((s) => s.gameId < splitThreshold);
-  const valAll = allSamples.filter((s) => s.gameId >= splitThreshold);
+  // Strict stratified game-level 80/20 train/validation split (shuffled IDs, zero leakage!)
+  const splitRng = createRng(2026);
+  const allGameIds = Array.from({ length: gameId }, (_, i) => i);
+  for (let i = allGameIds.length - 1; i > 0; i--) {
+    const j = Math.floor(splitRng() * (i + 1));
+    const tmp = allGameIds[i];
+    allGameIds[i] = allGameIds[j];
+    allGameIds[j] = tmp;
+  }
+  const valGameSet = new Set(allGameIds.slice(0, Math.floor(gameId * 0.2)));
+  const trainAll = allSamples.filter((s) => !valGameSet.has(s.gameId));
+  const valAll = allSamples.filter((s) => valGameSet.has(s.gameId));
   console.log(
     `   Collected ${datasetStats.totalGames} games -> ${allSamples.length} state samples (Train: ${trainAll.length}, Val: ${valAll.length})`
   );
@@ -604,7 +615,7 @@ function main() {
   // -------------------------------------------------------------------------
   console.log('5) Running Round-Robin AI Agent Tournament...');
   const arenaAgents: AgentId[] = ['random', 'greedy', 'heuristic-ab', 'ml-ridge-ab', 'ml-logistic-ab'];
-  const gamesPerPair = 20; // 10 as P1 + 10 as P2 = 200 total tournament games
+  const gamesPerPair = 40; // 20 as P1 + 20 as P2 = 400 total tournament games
 
   const stats: Record<
     string,
