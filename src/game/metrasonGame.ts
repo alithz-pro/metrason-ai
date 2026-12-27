@@ -133,6 +133,17 @@ export function getBrick(state: MetrasonState, row: number, col: number): number
   return state.bricks[slotIndex(state.baseSize, row, col)];
 }
 
+/** True iff a wall cap currently sits directly on brick (row, col). */
+export function hasWallCapAt(state: MetrasonState, row: number, col: number): boolean {
+  for (let i = 0; i < state.caps.length; i++) {
+    const cap = state.caps[i];
+    if (cap.location === 'wall' && cap.row === row && cap.col === col) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /** True iff placing a brick at (row, col) is blocked by a cap on an adjacent slot. */
 export function isBlockedByWallCap(state: MetrasonState, row: number, col: number): boolean {
   for (let i = 0; i < state.caps.length; i++) {
@@ -175,6 +186,16 @@ export function explainSlot(state: MetrasonState, row: number, col: number): Mov
         col,
         legal: false,
         reason: 'NO_SUPPORT',
+        wouldCaptureInsideCapId: null,
+        wouldCaptureMarginCapId: null,
+      };
+    }
+    if (hasWallCapAt(state, row - 1, col) || hasWallCapAt(state, row - 1, col + 1)) {
+      return {
+        row,
+        col,
+        legal: false,
+        reason: 'BLOCKED_BY_CAP',
         wouldCaptureInsideCapId: null,
         wouldCaptureMarginCapId: null,
       };
@@ -240,6 +261,7 @@ export function getLegalBrickSlots(state: MetrasonState): Array<{ row: number; c
       if (r > 0) {
         if (state.bricks[slotIndex(N, r - 1, c)] === -1) continue;
         if (state.bricks[slotIndex(N, r - 1, c + 1)] === -1) continue;
+        if (hasWallCapAt(state, r - 1, c) || hasWallCapAt(state, r - 1, c + 1)) continue;
       }
       if (isBlockedByWallCap(state, r, c)) continue;
       slots.push({ row: r, col: c });
