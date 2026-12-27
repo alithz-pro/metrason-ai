@@ -415,7 +415,8 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
         const r = layout.slotToRect(hintAction.row, hintAction.col);
         const pulse = 0.55 + 0.45 * Math.sin(t * 5);
         ctx.save();
-        ctx.strokeStyle = `rgba(16, 185, 129, ${0.6 + pulse * 0.4})`;
+        ctx.globalAlpha = 0.6 + pulse * 0.4;
+        ctx.strokeStyle = theme.positive;
         ctx.lineWidth = 3;
         roundRect(ctx, r.x - 2, r.y - 2, r.w + 4, r.h + 4, 5);
         ctx.stroke();
@@ -990,20 +991,23 @@ function drawCap(
     const auraR = capW * (highlighted ? 0.68 : 0.56);
     const aura = ctx.createRadialGradient(0, -capH * 0.4, 4, 0, -capH * 0.4, auraR);
     const col = highlighted
-      ? 'rgba(16, 185, 129, 0.55)'
+      ? theme.positive
       : cap.location === 'free'
       ? theme.isDark
         ? 'rgba(250, 204, 21, 0.26)'
-        : 'rgba(255, 255, 255, 0.48)'
+        : 'rgba(255, 255, 255, 0.52)'
       : cap.owner === 0
       ? theme.p0Glow
       : theme.p1Glow;
     aura.addColorStop(0, col);
     aura.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save();
+    if (highlighted) ctx.globalAlpha = 0.52;
     ctx.fillStyle = aura;
     ctx.beginPath();
     ctx.arc(0, -capH * 0.4, auraR, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
   }
 
   if (themeId === 'base') {
@@ -1107,11 +1111,16 @@ function drawCap(
     const compact = brickW < 28;
     const bw = compact ? 14 : 36;
     const bh = compact ? 11 : 13;
-    ctx.fillStyle = theme.isDark ? 'rgba(15,23,42,0.88)' : 'rgba(15,23,42,0.78)';
+    ctx.fillStyle = theme.isDark ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.92)';
     roundRect(ctx, -bw / 2, -capH - bh - 3, bw, bh, 4);
     ctx.fill();
-    ctx.fillStyle = '#fef08a';
-    ctx.font = compact ? '700 7px Inter, sans-serif' : '600 8px Inter, sans-serif';
+    if (!theme.isDark) {
+      ctx.strokeStyle = 'rgba(15,23,42,0.25)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.fillStyle = theme.isDark ? '#fef08a' : '#0369a1';
+    ctx.font = compact ? '700 7px Inter, sans-serif' : '700 8px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(compact ? 'M' : 'MARGIN', 0, -capH - bh / 2 - 3);

@@ -248,7 +248,7 @@ export const GameArena: React.FC<GameArenaProps> = ({
             <div className="h-3 w-3 shrink-0 rounded-sm" style={{ background: theme.p0Color }} />
             <div className="min-w-0 truncate">
               <div className="flex items-center gap-1 text-[11px] font-bold leading-none sm:text-xs">
-                <span className="truncate">{theme.p0Name}</span>
+                <span className={`truncate ${lang === 'fa' ? 'font-fa' : ''}`}>{lang === 'fa' ? theme.p0NameFa : theme.p0Name}</span>
                 {(mode === 'ai-ai' || (mode === 'human-ai' && humanSide === 1)) && (
                   <Bot className="h-3 w-3 shrink-0 opacity-80" />
                 )}
@@ -279,7 +279,7 @@ export const GameArena: React.FC<GameArenaProps> = ({
                 {(mode === 'ai-ai' || (mode === 'human-ai' && humanSide === 0)) && (
                   <Bot className="h-3 w-3 shrink-0 opacity-80" />
                 )}
-                <span className="truncate">{theme.p1Name}</span>
+                <span className={`truncate ${lang === 'fa' ? 'font-fa' : ''}`}>{lang === 'fa' ? theme.p1NameFa : theme.p1Name}</span>
               </div>
               <div className="mt-0.5 flex items-center justify-end gap-1.5 text-[10px] font-medium opacity-90 sm:text-[11px]">
                 {p1ReserveCount > 0 && <span className="font-bold">+{p1ReserveCount}</span>}
@@ -330,11 +330,11 @@ export const GameArena: React.FC<GameArenaProps> = ({
           <button
             onClick={handleHint}
             disabled={isTerminal || isCurrentPlayerAI}
-            className="flex shrink-0 items-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition hover:brightness-110 disabled:opacity-40"
+            className="flex shrink-0 items-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition hover:brightness-105 disabled:opacity-40"
             style={{ borderColor: theme.border, background: theme.surfaceStrong, color: theme.textPrimary }}
             title="Ask Alpha-Beta AI for best move"
           >
-            <Lightbulb className="h-3.5 w-3.5 text-emerald-400" />
+            <Lightbulb className="h-3.5 w-3.5" style={{ color: theme.positive }} />
             <span>{lang === 'fa' ? 'راهنما' : 'Hint'}</span>
           </button>
 
@@ -382,11 +382,11 @@ export const GameArena: React.FC<GameArenaProps> = ({
 
           <button
             onClick={() => setShowSettingsDrawer((v) => !v)}
-            className="flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition hover:brightness-110"
+            className="flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition hover:brightness-105"
             style={{
               borderColor: theme.accent,
               background: showSettingsDrawer ? theme.accent : theme.accentSoft,
-              color: showSettingsDrawer ? '#0f172a' : theme.textPrimary,
+              color: showSettingsDrawer ? theme.accentText : theme.textPrimary,
             }}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -412,10 +412,11 @@ export const GameArena: React.FC<GameArenaProps> = ({
           onHoverSlotChange={setHoverInfo}
         />
 
-        {/* Floating Match Settings Overlay Popover (zero layout shift / zero scroll!) */}
+        {/* Floating Match Settings Overlay Popover */}
         {showSettingsDrawer && (
           <div
-            className="fixed inset-0 z-40 flex items-start justify-center bg-slate-950/35 p-3 pt-28 backdrop-blur-[2px] sm:pt-20"
+            className="fixed inset-0 z-40 flex items-start justify-center p-3 pt-28 backdrop-blur-[2px] sm:pt-20"
+            style={{ background: theme.overlayBg }}
             onClick={() => setShowSettingsDrawer(false)}
           >
             <div
@@ -439,7 +440,7 @@ export const GameArena: React.FC<GameArenaProps> = ({
                     value={mode}
                     onChange={(e) => setMode(e.target.value as GameMode)}
                     className="rounded-lg border px-2.5 py-1.5 font-medium outline-none"
-                    style={{ borderColor: theme.border, background: theme.isDark ? '#0f172a' : '#fff', color: theme.textPrimary }}
+                    style={{ borderColor: theme.border, background: theme.inputBg, color: theme.textPrimary }}
                   >
                     <option value="human-ai">Human vs AI</option>
                     <option value="human-human">Human vs Human</option>
@@ -453,7 +454,7 @@ export const GameArena: React.FC<GameArenaProps> = ({
                     value={aiAgentP1}
                     onChange={(e) => setAiAgentP1(e.target.value as AgentId)}
                     className="rounded-lg border px-2.5 py-1.5 font-medium outline-none"
-                    style={{ borderColor: theme.border, background: theme.isDark ? '#0f172a' : '#fff', color: theme.textPrimary }}
+                    style={{ borderColor: theme.border, background: theme.inputBg, color: theme.textPrimary }}
                   >
                     {AGENT_CATALOG.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -475,7 +476,7 @@ export const GameArena: React.FC<GameArenaProps> = ({
                       handleReset(n, firstPlayerSetting, dualCapWin);
                     }}
                     className="rounded-lg border px-2.5 py-1.5 font-medium outline-none"
-                    style={{ borderColor: theme.border, background: theme.isDark ? '#0f172a' : '#fff', color: theme.textPrimary }}
+                    style={{ borderColor: theme.border, background: theme.inputBg, color: theme.textPrimary }}
                   >
                     {[5, 7, 9, 11, 13, 15, 17, 19].map((n) => (
                       <option key={n} value={n}>
@@ -493,7 +494,8 @@ export const GameArena: React.FC<GameArenaProps> = ({
                     max={baseSize <= 7 ? 4 : 3}
                     value={Math.min(searchDepth, baseSize <= 7 ? 4 : 3)}
                     onChange={(e) => setSearchDepth(Number(e.target.value))}
-                    className="mt-1.5 accent-cyan-400"
+                    className="mt-1.5"
+                    style={{ accentColor: theme.accent }}
                   />
                 </label>
 
@@ -507,7 +509,7 @@ export const GameArena: React.FC<GameArenaProps> = ({
                       handleReset(baseSize, val, dualCapWin);
                     }}
                     className="rounded-lg border px-2.5 py-1.5 font-medium outline-none"
-                    style={{ borderColor: theme.border, background: theme.isDark ? '#0f172a' : '#fff', color: theme.textPrimary }}
+                    style={{ borderColor: theme.border, background: theme.inputBg, color: theme.textPrimary }}
                   >
                     <option value="0">P1 First</option>
                     <option value="1">P2 First</option>
@@ -544,7 +546,7 @@ export const GameArena: React.FC<GameArenaProps> = ({
                       value={aiAgentP0}
                       onChange={(e) => setAiAgentP0(e.target.value as AgentId)}
                       className="flex-1 rounded-lg border px-2 py-1 text-[11px]"
-                      style={{ borderColor: theme.border, background: theme.isDark ? '#0f172a' : '#fff' }}
+                      style={{ borderColor: theme.border, background: theme.inputBg, color: theme.textPrimary }}
                     >
                       {AGENT_CATALOG.map((a) => (
                         <option key={a.id} value={a.id}>
@@ -568,10 +570,10 @@ export const GameArena: React.FC<GameArenaProps> = ({
                     handleReset();
                     setShowSettingsDrawer(false);
                   }}
-                  className="rounded-xl px-4 py-1.5 text-xs font-bold text-slate-950 transition hover:brightness-110"
-                  style={{ background: theme.accent }}
+                  className="rounded-xl px-4 py-1.5 text-xs font-bold transition hover:brightness-105"
+                  style={{ background: theme.accent, color: theme.accentText }}
                 >
-                  Apply &amp; New Game
+                  {lang === 'fa' ? 'اعمال و بازی جدید' : 'Apply & New Game'}
                 </button>
               </div>
             </div>
@@ -586,16 +588,18 @@ export const GameArena: React.FC<GameArenaProps> = ({
           <span>T{state.turnCount + 1}</span>
           <span className="opacity-40">|</span>
           {aiThinking ? (
-            <span className="flex items-center gap-1 text-cyan-400">
-              <Zap className="h-3 w-3 animate-pulse" /> AI…
+            <span className="flex items-center gap-1" style={{ color: theme.info }}>
+              <Zap className="h-3 w-3 animate-pulse" /> {lang === 'fa' ? 'هوش مصنوعی…' : 'AI…'}
             </span>
           ) : isTerminal ? (
-            <span className="flex items-center gap-1 text-amber-400">
-              <Crown className="h-3 w-3" /> Done
+            <span className="flex items-center gap-1" style={{ color: theme.warning }}>
+              <Crown className="h-3 w-3" /> {lang === 'fa' ? 'پایان' : 'Done'}
             </span>
           ) : (
-            <span className="max-w-[115px] truncate sm:max-w-none">
-              {state.currentPlayer === 0 ? theme.p0Name : theme.p1Name}
+            <span className={`max-w-[115px] truncate sm:max-w-none ${lang === 'fa' ? 'font-fa' : ''}`}>
+              {state.currentPlayer === 0
+                ? lang === 'fa' ? theme.p0NameFa : theme.p0Name
+                : lang === 'fa' ? theme.p1NameFa : theme.p1Name}
             </span>
           )}
         </div>
@@ -631,7 +635,7 @@ export const GameArena: React.FC<GameArenaProps> = ({
                   style={{
                     borderColor: selected ? theme.accent : theme.border,
                     background: selected ? theme.accent : 'transparent',
-                    color: selected ? '#0f172a' : theme.textPrimary,
+                    color: selected ? theme.accentText : theme.textPrimary,
                   }}
                 >
                   #{c.id + 1}
@@ -647,13 +651,14 @@ export const GameArena: React.FC<GameArenaProps> = ({
             className="absolute bottom-11 left-1/2 flex max-w-[94%] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border px-3 py-2 text-[11px] shadow-xl backdrop-blur-lg"
             style={{ background: theme.surfaceStrong, borderColor: theme.accent, color: theme.textPrimary }}
           >
-            <HelpCircle className="h-3.5 w-3.5 shrink-0 text-amber-400" />
-            <span>Lift a wall cap or:</span>
+            <HelpCircle className="h-3.5 w-3.5 shrink-0" style={{ color: theme.warning }} />
+            <span>{lang === 'fa' ? 'کلاه خود را بردارید یا:' : 'Lift a wall cap or:'}</span>
             <button
               onClick={() => applyMove({ type: 'PASS' })}
-              className="flex items-center gap-1 rounded-lg bg-amber-500 px-2.5 py-1 font-bold text-slate-950 transition hover:bg-amber-400"
+              className="flex items-center gap-1 rounded-lg px-2.5 py-1 font-bold transition hover:brightness-105"
+              style={{ background: theme.warning, color: theme.isDark ? '#0f172a' : '#ffffff' }}
             >
-              <Flag className="h-3 w-3" /> PASS
+              <Flag className="h-3 w-3" /> {lang === 'fa' ? 'پاس' : 'PASS'}
             </button>
           </div>
         )}
@@ -679,12 +684,15 @@ export const GameArena: React.FC<GameArenaProps> = ({
 
         {/* Winner Celebration Overlay */}
         {isTerminal && (
-          <div className="absolute inset-0 flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-sm">
+          <div className="absolute inset-0 flex items-center justify-center p-4 backdrop-blur-sm" style={{ background: theme.overlayBg }}>
             <div
               className="w-full max-w-sm rounded-3xl border p-5 text-center shadow-2xl"
               style={{ background: theme.surfaceStrong, borderColor: theme.accent, color: theme.textPrimary }}
             >
-              <div className="mx-auto mb-2.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-400">
+              <div
+                className="mx-auto mb-2.5 flex h-12 w-12 items-center justify-center rounded-2xl"
+                style={{ background: theme.accentSoft, color: theme.warning }}
+              >
                 <Crown className="h-7 w-7" />
               </div>
               <h2 className={`text-xl font-extrabold sm:text-2xl ${theme.displayFontClass}`}>
@@ -717,10 +725,10 @@ export const GameArena: React.FC<GameArenaProps> = ({
 
               <button
                 onClick={() => handleReset()}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-2 text-sm font-bold text-slate-950 transition hover:brightness-110"
-                style={{ background: theme.accent }}
+                className="mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-2 text-sm font-bold transition hover:brightness-105"
+                style={{ background: theme.accent, color: theme.accentText }}
               >
-                <RotateCcw className="h-4 w-4" /> Play Again
+                <RotateCcw className="h-4 w-4" /> {lang === 'fa' ? 'بازی دوباره' : 'Play Again'}
               </button>
             </div>
           </div>
@@ -745,7 +753,7 @@ export const GameArena: React.FC<GameArenaProps> = ({
               <span className="font-mono-code">
                 N:<strong>{lastSearch.nodesExpanded.toLocaleString()}</strong>
               </span>
-              <span className="font-mono-code text-emerald-400">
+              <span className="font-mono-code font-semibold" style={{ color: theme.positive }}>
                 P:<strong>{pruningPct}%</strong>
               </span>
               <span className="font-mono-code">

@@ -16,10 +16,12 @@ const models = mlModelRaw as unknown as TrainedModelBundle;
 
 export const App: React.FC = () => {
   const [page, setPage] = useState<PageId>('play');
-  const [themeId, setThemeId] = useState<ThemeId>('cyberpunk');
+  // Classic Metrason base theme as default!
+  const [themeId, setThemeId] = useState<ThemeId>('base');
   const [lang, setLang] = useState<'en' | 'fa'>('en');
 
   const theme = THEMES[themeId];
+  const isFa = lang === 'fa';
 
   const navItems: Array<{
     id: PageId;
@@ -29,14 +31,18 @@ export const App: React.FC = () => {
     icon: React.ComponentType<{ className?: string }>;
   }> = [
     { id: 'play', label: 'Arena', labelShort: 'Play', labelFa: 'بازی', icon: Gamepad2 },
-    { id: 'lab', label: 'Scientific Lab', labelShort: 'Lab', labelFa: 'تحلیل', icon: FlaskConical },
+    { id: 'lab', label: 'Scientific Lab', labelShort: 'Lab', labelFa: 'تحلیل علمی', icon: FlaskConical },
     { id: 'rules', label: 'Rules', labelShort: 'Rules', labelFa: 'قوانین', icon: BookOpen },
   ];
 
   return (
     <div
       className="flex h-dvh w-full flex-col overflow-hidden transition-colors duration-300"
-      style={{ background: theme.appBg, color: theme.textPrimary }}
+      style={{
+        background: theme.appBg,
+        color: theme.textPrimary,
+        colorScheme: theme.isDark ? 'dark' : 'light',
+      }}
     >
       {/* Ultra-compact Single-Row Header (48px) */}
       <header
@@ -83,13 +89,13 @@ export const App: React.FC = () => {
                   className="flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition sm:px-3 sm:text-xs"
                   style={{
                     background: active ? theme.accent : 'transparent',
-                    color: active ? '#0f172a' : theme.textPrimary,
+                    color: active ? theme.accentText : theme.textPrimary,
                   }}
                 >
                   <item.icon className="h-3.5 w-3.5 shrink-0" />
-                  <span className={lang === 'fa' ? 'font-fa' : ''}>
-                    <span className="hidden sm:inline">{lang === 'fa' ? item.labelFa : item.label}</span>
-                    <span className="sm:hidden">{lang === 'fa' ? item.labelFa : item.labelShort}</span>
+                  <span className={isFa ? 'font-fa' : ''}>
+                    <span className="hidden sm:inline">{isFa ? item.labelFa : item.label}</span>
+                    <span className="sm:hidden">{isFa ? item.labelFa : item.labelShort}</span>
                   </span>
                 </button>
               );
@@ -99,17 +105,17 @@ export const App: React.FC = () => {
           {/* Language Toggle */}
           <button
             onClick={() => setLang((l) => (l === 'en' ? 'fa' : 'en'))}
-            className="flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition hover:brightness-110 sm:px-2.5 sm:text-xs"
+            className="flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition hover:brightness-105 sm:px-2.5 sm:text-xs"
             style={{ borderColor: theme.border, background: theme.surfaceStrong, color: theme.textPrimary }}
             title="Switch UI Language (English / Persian)"
           >
             <Globe className="h-3.5 w-3.5" style={{ color: theme.accent }} />
-            <span>{lang === 'en' ? 'فا' : 'EN'}</span>
+            <span className={isFa ? 'font-fa' : ''}>{isFa ? 'EN' : 'فا'}</span>
           </button>
         </div>
       </header>
 
-      {/* Active Page Viewport: zero outer scroll on desktop across ALL pages */}
+      {/* Active Page Viewport */}
       <main
         className={`min-h-0 flex-1 ${
           page === 'play'
@@ -126,7 +132,12 @@ export const App: React.FC = () => {
           />
         )}
         {page === 'lab' && (
-          <ScientificLab themeId={themeId} results={results} models={models} />
+          <ScientificLab
+            themeId={themeId}
+            results={results}
+            models={models}
+            lang={lang}
+          />
         )}
         {page === 'rules' && <RulesGuide themeId={themeId} lang={lang} />}
       </main>

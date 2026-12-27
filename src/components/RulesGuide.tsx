@@ -72,7 +72,7 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ themeId, lang }) => {
         {/* Rule 2: Cap Blocking */}
         <div className="flex flex-col gap-1.5 rounded-2xl border p-3.5 backdrop-blur-md lg:min-h-0" style={cardStyle}>
           <h2 className="flex items-center gap-1.5 text-sm font-bold">
-            <Lock className="h-4 w-4 shrink-0 text-rose-400" />
+            <Lock className="h-4 w-4 shrink-0" style={{ color: theme.danger }} />
             {isFa ? '۲. اثر کلاه مستقر بر دیوار' : '2. Wall Cap Blocking Effect'}
           </h2>
           <p className="text-[11px] opacity-80">
@@ -96,7 +96,7 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ themeId, lang }) => {
         {/* Rule 3: Inside vs Margin Caps */}
         <div className="flex flex-col gap-1.5 rounded-2xl border p-3.5 backdrop-blur-md lg:min-h-0" style={cardStyle}>
           <h2 className="flex items-center gap-1.5 text-sm font-bold">
-            <Target className="h-4 w-4 shrink-0 text-cyan-400" />
+            <Target className="h-4 w-4 shrink-0" style={{ color: theme.chartPrimary }} />
             {isFa ? '۳. کلاه‌های داخل هرم و حاشیه' : '3. Inside vs. Margin Cap Capture'}
           </h2>
           <p className="text-[11px] opacity-80">
@@ -107,11 +107,11 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ themeId, lang }) => {
           <div className="flex min-h-[115px] flex-1 items-center justify-center rounded-xl p-2 lg:min-h-0" style={{ background: theme.isDark ? 'rgba(0,0,0,0.28)' : 'rgba(15,23,42,0.06)' }}>
             <svg viewBox="0 0 280 96" className="h-full max-h-[160px] w-full">
               <polygon points="75,78 140,12 205,78" fill="none" stroke={theme.accent} strokeDasharray="5 4" strokeWidth="1.5" />
-              <line x1="25" y1="52" x2="220" y2="52" stroke="#06b6d4" strokeDasharray="4 3" strokeWidth="1.5" />
-              <polygon points="18,54 32,32 46,54" fill="#06b6d4" />
-              <text x="32" y="27" textAnchor="middle" fill="#06b6d4" fontSize="8" fontWeight="700">MARGIN</text>
-              <polygon points="126,54 140,32 154,54" fill="#fbbf24" />
-              <text x="140" y="27" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="700">EXACT</text>
+              <line x1="25" y1="52" x2="220" y2="52" stroke={theme.chartPrimary} strokeDasharray="4 3" strokeWidth="1.5" />
+              <polygon points="18,54 32,32 46,54" fill={theme.chartPrimary} />
+              <text x="32" y="27" textAnchor="middle" fill={theme.chartPrimary} fontSize="8" fontWeight="700">MARGIN</text>
+              <polygon points="126,54 140,32 154,54" fill={theme.chartWarning} />
+              <text x="140" y="27" textAnchor="middle" fill={theme.chartWarning} fontSize="8" fontWeight="700">EXACT</text>
               <text x="140" y="92" textAnchor="middle" fill={theme.isDark ? '#cbd5e1' : '#334155'} fontSize="9">
                 Priority: Exact inside &gt; Margin row (max 1 cap/brick)
               </text>
@@ -122,7 +122,7 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ themeId, lang }) => {
         {/* Rule 4: Pickup & Victory */}
         <div className="flex flex-col gap-1.5 rounded-2xl border p-3.5 backdrop-blur-md lg:min-h-0" style={cardStyle}>
           <h2 className="flex items-center gap-1.5 text-sm font-bold">
-            <RefreshCw className="h-4 w-4 shrink-0 text-emerald-400" />
+            <RefreshCw className="h-4 w-4 shrink-0" style={{ color: theme.positive }} />
             {isFa ? '۴. ذخیرهٔ کلاه و پایان بازی' : '4. Reserve Caps & Victory Rules'}
           </h2>
           <p className="text-[11px] opacity-80">
@@ -132,21 +132,21 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ themeId, lang }) => {
           </p>
           <ul className="mt-1 flex flex-1 flex-col justify-center gap-2 text-xs">
             <li className="flex items-start gap-2 rounded-xl border px-3 py-1.5" style={{ borderColor: theme.border }}>
-              <Crown className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+              <Crown className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: theme.warning }} />
               <span>
                 <strong>{isFa ? 'برد فوری:' : 'Instant Win:'}</strong>{' '}
                 {isFa ? 'تصاحب هر ۳ کلاه بازی.' : 'Own all 3 caps (wall + reserve).'}
               </span>
             </li>
             <li className="flex items-start gap-2 rounded-xl border px-3 py-1.5" style={{ borderColor: theme.border }}>
-              <Crown className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400" />
+              <Crown className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: theme.info }} />
               <span>
                 <strong>{isFa ? 'برد با ارتفاع:' : 'Peak Height:'}</strong>{' '}
                 {isFa ? 'مالک انحصاری بلندترین ردیف (ترکیبی = مساوی).' : 'Sole owner of highest occupied row (mixed = draw).'}
               </span>
             </li>
             <li className="flex items-start gap-2 rounded-xl border px-3 py-1.5" style={{ borderColor: theme.border }}>
-              <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: theme.positive }} />
               <span>
                 <strong>{isFa ? 'ادامه / پاس:' : 'Rescue / PASS:'}</strong>{' '}
                 {isFa ? 'اگر گیر افتادید و برنده نیستید، کلاه بردارید یا پاس دهید.' : 'Stuck & not winning? Lift own wall cap or click PASS.'}
