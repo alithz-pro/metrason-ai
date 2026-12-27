@@ -262,9 +262,9 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
       ctx.save();
       ctx.scale(dpr, dpr);
 
-      // Fully clear & paint opaque base fill so previous themes never bleed through transparent pixels
+      // Fully clear canvas and fill opaque sky/ground fallback
       ctx.clearRect(0, 0, size.width, size.height);
-      ctx.fillStyle = themeId === 'base' ? '#9fd3f2' : theme.groundColor;
+      ctx.fillStyle = themeId === 'base' ? '#6db6f7' : theme.groundColor;
       ctx.fillRect(0, 0, size.width, size.height);
 
       // 1. Background sky & scenery per theme
@@ -629,7 +629,7 @@ export const MetrasonCanvas: React.FC<MetrasonCanvasProps> = ({
     <div
       ref={containerRef}
       className="relative h-full w-full select-none overflow-hidden rounded-2xl"
-      style={{ background: theme.groundColor }}
+      style={{ background: themeId === 'base' ? '#6db6f7' : theme.groundColor }}
     >
       <canvas
         ref={canvasRef}
@@ -679,23 +679,30 @@ function drawThemeBackdrop(
   if (themeId === 'base') {
     const horizon = baseImgs.horizonbackground;
     if (horizon && horizon.complete && horizon.naturalWidth > 0) {
-      // Draw cover-fitted original Construct sky background
-      const scale = Math.max(w / horizon.naturalWidth, groundY / horizon.naturalHeight);
+      // Full-bleed cover fit across the ENTIRE canvas (0..h), anchored to bottom
+      // so the original sky + clouds + horizon + meadow render seamlessly with ZERO holes or seams!
+      const scale = Math.max(w / horizon.naturalWidth, h / horizon.naturalHeight);
       const dw = horizon.naturalWidth * scale;
       const dh = horizon.naturalHeight * scale;
-      ctx.drawImage(horizon, (w - dw) / 2, groundY - dh, dw, dh);
-      // Slight gentle bright wash at top for HUD legibility
-      const topFade = ctx.createLinearGradient(0, 0, 0, 90);
-      topFade.addColorStop(0, 'rgba(14,116,184,0.20)');
-      topFade.addColorStop(1, 'rgba(14,116,184,0)');
+      ctx.drawImage(horizon, (w - dw) / 2, h - dh, dw, dh);
+      // Gentle top tint for crisp sky contrast behind HUD pills
+      const topFade = ctx.createLinearGradient(0, 0, 0, 80);
+      topFade.addColorStop(0, 'rgba(29, 120, 224, 0.16)');
+      topFade.addColorStop(1, 'rgba(29, 120, 224, 0)');
       ctx.fillStyle = topFade;
-      ctx.fillRect(0, 0, w, 90);
+      ctx.fillRect(0, 0, w, 80);
     } else {
-      const grad = ctx.createLinearGradient(0, 0, 0, groundY);
-      grad.addColorStop(0, '#38bdf8');
-      grad.addColorStop(1, '#bae6fd');
-      ctx.fillStyle = grad;
+      // Fallback matching the exact Classic Base sky-to-meadow palette while loading
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+      skyGrad.addColorStop(0, '#3a95f7');
+      skyGrad.addColorStop(1, '#bce3ff');
+      ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, w, groundY);
+      const meadowGrad = ctx.createLinearGradient(0, groundY, 0, h);
+      meadowGrad.addColorStop(0, '#b5e358');
+      meadowGrad.addColorStop(1, '#84b83b');
+      ctx.fillStyle = meadowGrad;
+      ctx.fillRect(0, groundY, w, h - groundY);
     }
     return;
   }
@@ -907,24 +914,20 @@ function drawGround(
   theme: (typeof THEMES)[ThemeId]
 ) {
   if (themeId === 'base') {
-    // Solid meadow-green backdrop behind groundbackground.png so no transparency ever shows
-    const gGrad = ctx.createLinearGradient(0, groundY, 0, h);
-    gGrad.addColorStop(0, '#7cb342');
-    gGrad.addColorStop(1, '#4c7c24');
-    ctx.fillStyle = gGrad;
-    ctx.fillRect(0, groundY, w, h - groundY);
-
+    // Overlay the original foreground grass tufts flush at the bottom of the canvas
+    // right on top of the full-bleed horizonbackground meadow (NO solid box behind it!).
     const bg = baseImgs.groundbackground;
     if (bg && bg.complete && bg.naturalWidth > 0) {
-      ctx.drawImage(bg, 0, groundY, w, h - groundY);
+      const scale = w / bg.naturalWidth;
+      const dh = bg.naturalHeight * scale;
+      ctx.drawImage(bg, 0, h - dh, w, dh);
     }
-    const line = baseImgs.groundline;
-    if (line && line.complete && line.naturalWidth > 0) {
-      ctx.drawImage(line, originX - 8, groundY - 2, pyramidW + 16, 7);
-    } else {
-      ctx.fillStyle = '#4d7c0f';
-      ctx.fillRect(originX, groundY, pyramidW, 5);
-    }
+    // Crisp subtle ground line directly under Row 0
+    ctx.save();
+    ctx.fillStyle = 'rgba(77, 124, 15, 0.55)';
+    roundRect(ctx, originX - 6, groundY, pyramidW + 12, 4, 2);
+    ctx.fill();
+    ctx.restore();
     return;
   }
 
