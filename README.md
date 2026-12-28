@@ -80,7 +80,7 @@ From running `scripts/run-experiments.ts` (**2,440 self-play games → 58,950 st
 | Metric | Value | Notes |
 | --- | --- | --- |
 | **Alpha-Beta + Move Ordering (Base 15 · d=3)** | **-87.5% nodes** (`1,863 → 233`) | **7.3× faster**, `5/5` exact minimax value match |
-| **Champion Agent (400-game Round-Robin)** | **AB·Ridge (Elo 1717)** | Outperformed AB·LogReg (`1708`), AB·Heur (`1694`), Greedy (`1269`), Random (`1112`) |
+| **Champion Agent (480-game Round-Robin)** | **AB·LogReg (Elo 1737)** | Outperformed AB·Ridge (`1694`), AB·Heur (`1681`), Smart Greedy (`1574`, 0-search!), Naive Greedy (`1219`), Random (`1093`) |
 | **ML Validation Metrics (Game-Level 80/20 Split)** | **LogReg Acc 61.5%** (`Brier 0.1935`) | Ridge Val `R² = 0.0911` (`MSE = 0.7727`) — noisy single-state outcomes still yield strong move ordering & search rankings |
 
 ---

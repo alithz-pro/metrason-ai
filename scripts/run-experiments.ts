@@ -614,8 +614,8 @@ function main() {
   // 6. Round-Robin AI Agent Arena Tournament (N = 11 for fast rich AB play)
   // -------------------------------------------------------------------------
   console.log('5) Running Round-Robin AI Agent Tournament...');
-  const arenaAgents: AgentId[] = ['random', 'greedy', 'heuristic-ab', 'ml-ridge-ab', 'ml-logistic-ab'];
-  const gamesPerPair = 40; // 20 as P1 + 20 as P2 = 400 total tournament games
+  const arenaAgents: AgentId[] = ['random', 'greedy', 'smart-greedy', 'heuristic-ab', 'ml-ridge-ab', 'ml-logistic-ab'];
+  const gamesPerPair = 32; // 16 as P1 + 16 as P2 = 480 total tournament games
 
   const stats: Record<
     string,

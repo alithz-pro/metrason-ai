@@ -526,7 +526,7 @@ export const ScientificLab: React.FC<ScientificLabProps> = ({
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={results.tournament.leaderboard} layout="vertical" margin={{ left: 8, right: 10 }}>
                       <CartesianGrid stroke={theme.chartGrid} strokeDasharray="3 3" />
-                      <XAxis type="number" domain={[1050, 'auto']} tick={{ fill: tickColor, fontSize: 10 }} />
+                      <XAxis type="number" domain={[1000, 'auto']} tick={{ fill: tickColor, fontSize: 10 }} />
                       <YAxis type="category" dataKey="shortName" tick={{ fill: tickColor, fontSize: 10 }} width={70} />
                       <Tooltip contentStyle={tooltipStyle} />
                       <Bar dataKey="elo" name="Elo" radius={[0, 5, 5, 0]}>

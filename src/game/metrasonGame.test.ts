@@ -9,6 +9,7 @@ import {
 } from './metrasonGame';
 import { minimaxSearch } from '../ai/core/minimax';
 import { alphaBetaSearch } from '../ai/core/alphaBeta';
+import { chooseSmartGreedyAction } from '../ai/agents/agents';
 import type { CapState } from './types';
 
 function makeCap(
@@ -259,5 +260,34 @@ describe('MetrasonGame rules engine', () => {
     expect(next.caps[0].row).toBe(0);
     expect(next.caps[0].col).toBe(4);
     expect(explainSlot(next, 0, 3).reason).toBe('BLOCKED_BY_CAP');
+  });
+
+  it('Smart Greedy takes immediate 3-cap win and avoids feeding opponent free caps', () => {
+    const game = new MetrasonGame({
+      baseSize: 5,
+      initialCaps: [
+        makeCap(0, 'inside', 0, 0, 0, 'reserve'),
+        makeCap(1, 'inside', 0, 4, 0, 'reserve'),
+        makeCap(2, 'inside', 0, 2, -1, 'free'),
+      ],
+    });
+    const sWin = game.getInitialState();
+    const dWin = chooseSmartGreedyAction(game, sWin);
+    expect(dWin.action).toEqual({ type: 'PLACE_BRICK', row: 0, col: 2 });
+
+    // Avoid completing support directly underneath a free cap when safe slots exist
+    const gFeed = new MetrasonGame({
+      baseSize: 5,
+      initialCaps: [
+        makeCap(0, 'inside', 1, 1, -1, 'free'),
+        makeCap(1, 'inside', 4, 0, -1, 'free'),
+        makeCap(2, 'margin', 4, 5, -1, 'free'),
+      ],
+    });
+    let sFeed = gFeed.getInitialState();
+    sFeed = gFeed.applyAction(sFeed, { type: 'PLACE_BRICK', row: 0, col: 1 });
+    // Placing at (0,2) unlocks (1,1) directly for opponent! Smart Greedy must NOT choose (0,2).
+    const dSafe = chooseSmartGreedyAction(gFeed, sFeed);
+    expect(dSafe.action).not.toEqual({ type: 'PLACE_BRICK', row: 0, col: 2 });
   });
 });
